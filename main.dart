@@ -4,18 +4,18 @@ import 'dart:math';
 class BiEquation {
   /// Список коэффициентов уравнения
   List<double> coefs = [];
-  
+
   /// Список корней уравнения
   List<double> roots = [];
-  
+
   /// Дискриминант уравнения
   double? discriminant;
 
   /// Проверяет, не нулевой ли первый коэффициент
-  /// 
+  ///
   /// [index]: индекс коэффициента
   /// [coef]: значение коэффициента
-  /// 
+  ///
   /// Возвращает true, если коэффициент не нулевой или не первый
   /// Возвращает false, если коэффициент нулевой и первый
   static bool check_coef(int index, double coef) {
@@ -23,9 +23,7 @@ class BiEquation {
   }
 
   /// Считывает коэффициенты из аргументов командной строки или с клавиатуры
-  void get_coefs() {
-    // Получаем аргументы командной строки
-    final args = Platform.executableArguments;
+  void get_coefs(List<String> args) {
 
     for (int i = 0; i < 3; i++) {
       try {
@@ -51,9 +49,14 @@ class BiEquation {
 
       // Если не удалось считать из аргументов, запрашиваем с клавиатуры
       while (true) {
+        // Выводим сообщение об ошибке
+        print("Ошибка ввода коэффициента ${i + 1} из командной строки");
         try {
+          // Пытаемся считать коэффициент с клавиатуры
           stdout.write('Введите коэффициент ${i + 1}: ');
+          // Получаем ввод
           final input = stdin.readLineSync();
+          // Проверяем, введено ли что-то
           if (input == null || input.isEmpty) {
             throw Exception("Ошибка ввода");
           }
@@ -101,7 +104,7 @@ class BiEquation {
     if (discriminant! > 0) {
       temp_roots.add((-coefs[1] + sqrt(discriminant!)) / (2 * coefs[0]));
       temp_roots.add((-coefs[1] - sqrt(discriminant!)) / (2 * coefs[0]));
-    } 
+    }
     // Если дискриминант равен нулю, то добавляем один корень
     else if (discriminant == 0) {
       temp_roots.add(-coefs[1] / (2 * coefs[0]));
@@ -113,7 +116,7 @@ class BiEquation {
       if (temp_root > 0) {
         roots.add(sqrt(temp_root));
         roots.add(-sqrt(temp_root));
-      } 
+      }
       // Если до замены корень равен нулю, то добавляем его
       else if (temp_root == 0) {
         roots.add(0);
@@ -139,16 +142,16 @@ class BiEquation {
 }
 
 /// Главная функция программы
-void main() {
+void main(List<String> args) {
   // Создаем объект уравнения
   final equation = BiEquation();
-  
+
   // Получаем коэффициенты
-  equation.get_coefs();
-  
+  equation.get_coefs(args);
+
   // Находим корни
   equation.get_roots();
-  
+
   // Выводим корни
   equation.print_roots();
 }
